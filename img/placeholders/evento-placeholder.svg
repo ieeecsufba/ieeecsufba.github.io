@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Imagem do evento a ser adicionada">
+  <rect width="800" height="450" fill="#f3f4f6"/>
+  <g fill="none" stroke="#c4c8cf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="300" y="155" width="200" height="140" rx="16"/>
+    <circle cx="352" cy="200" r="14"/>
+    <path d="M308 285l62-58 40 38 30-26 52 46"/>
+  </g>
+</svg>

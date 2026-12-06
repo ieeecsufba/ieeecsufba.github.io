@@ -1,15 +1,17 @@
 {
   "name": "IEEE Computer Society UFBA",
   "short_name": "IEEE CS UFBA",
+  "lang": "pt-BR",
+  "start_url": "/",
   "icons": [
     {
-      "src": "/favico/web-app-manifest-192x192.png",
+      "src": "/favicon/web-app-manifest-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/favico/web-app-manifest-512x512.png",
+      "src": "/favicon/web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

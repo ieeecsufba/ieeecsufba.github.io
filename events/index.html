@@ -1,53 +1,109 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eventos e Ações - IEEE Computer Society UFBA</title>
-    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Eventos e ações do Capítulo Estudantil IEEE Computer Society UFBA: workshops, grupos de estudo, desafios e apresentações.">
+    <meta name="theme-color" content="#121316">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://ieeecsufba.github.io/events/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="IEEE Computer Society UFBA">
+    <meta property="og:title" content="Eventos e Ações - IEEE Computer Society UFBA">
+    <meta property="og:description" content="Eventos e ações do Capítulo Estudantil IEEE Computer Society UFBA: workshops, grupos de estudo, desafios e apresentações.">
+    <meta property="og:url" content="https://ieeecsufba.github.io/events/">
+    <meta property="og:image" content="https://ieeecsufba.github.io/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Membros do Capítulo Estudantil IEEE Computer Society UFBA segurando a bandeira da Computer Society">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Eventos e Ações - IEEE Computer Society UFBA">
+    <meta name="twitter:description" content="Eventos e ações do Capítulo Estudantil IEEE Computer Society UFBA: workshops, grupos de estudo, desafios e apresentações.">
+    <meta name="twitter:image" content="https://ieeecsufba.github.io/img/og-image.jpg">
+
+    <!-- Ícones e manifesto -->
+    <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    <link rel="shortcut icon" href="../favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+
+    <!-- Fonte (somente os pesos usados) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap">
+
+    <!-- Estilos: style.css primeiro; tailwind.css é gerado com "npm run build:css" -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tailwind.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <script>
+        /* Define o tema antes da primeira pintura (evita "piscar"). Padrão: escuro. */
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try { if (localStorage.getItem('ieeecs-theme') === 'light') d.setAttribute('data-theme', 'light'); } catch (e) { }
+        })();
+    </script>
+    <script src="../js/main.js" defer></script>
 </head>
 
 <body class="antialiased min-h-screen">
 
-    <nav id="nav" class="relative bg-white shadow-sm z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="./" class="flex items-center">
-                <img src="../img/IEEE-CS_LogoTM-black.png" alt="Logo IEEE Computer Society UFBA" id="logo-ieeecs"
-                    class="h-10 object-contain">
+    <nav id="nav" aria-label="Navegação principal" class="bg-white shadow-sm z-50">
+        <div class="w-full px-6 md:px-10 lg:px-12 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="../" class="flex items-center" aria-label="IEEE Computer Society UFBA - página inicial">
+                <img src="../img/IEEE-CS_LogoTM-black.webp" alt="Logo IEEE Computer Society UFBA" id="logo-ieeecs"
+                    class="site-logo logo-light h-10 object-contain" width="3120" height="955">
+                <img src="../img/logo-cs-ufba-branca.svg" alt="Logo IEEE Computer Society UFBA"
+                    class="site-logo logo-dark h-10 object-contain" width="520" height="224">
             </a>
+            <!-- Links, tema e menu -->
+            <div class="flex items-center gap-3 md:gap-8">
+                <!-- Links no desktop -->
+                <div class="hidden md:flex md:items-center">
+                    <ul class="routes">
+                        <li><a href="../">Início</a></li>
+                        <li><a href="../projects/">Projetos</a></li>
+                        <li><a href="../events/" class="active" aria-current="page">Eventos</a></li>
+                        <li><a href="../calendar/">Calendário</a></li>
+                        <li><a href="../statute/">Estatuto</a></li>
+                    </ul>
+                </div>
 
-            <button id="menu-toggle" type="button"
-                class="md:hidden p-2 text-gray-700 hover:text-black focus:outline-none" aria-label="Abrir Menu">
-                <svg id="menu-icon-open" class="w-7 h-7 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-                <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                    </path>
-                </svg>
-            </button>
+                <!-- Alternar tema (escuro / claro) -->
+                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Mudar para o tema claro">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+                </button>
 
-            <div class="hidden md:flex md:items-center">
-                <ul class="routes flex gap-x-8 text-center">
-                    <li><a href="../" class="font-medium hover:text-[#FDA218] transition">Início</a></li>
-                    <li><a href="../projects/" class="font-medium hover:text-[#FDA218] transition">Projetos</a></li>
-                    <li><a href="../events/" class="font-medium hover:text-[#FDA218] transition">Eventos</a></li>
-                    <li><a href="../statute/" class="active font-medium hover:text-[#FDA218] transition">Estatuto</a></li>
-                </ul>
+                <!-- Botão hambúrguer (somente mobile) -->
+                <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"
+                    class="md:hidden p-2 text-gray-700 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDA218] rounded">
+                    <svg id="menu-icon-open" class="w-7 h-7 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
         </div>
 
-        <div id="menu"
-            class="hidden lg:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-lg py-4 px-6 z-50">
-            <ul class="routes flex flex-col gap-y-4 text-left">
+        <!-- Menu mobile (abre abaixo da barra) -->
+        <div id="menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-lg py-3 px-6 z-50">
+            <ul class="routes mobile-routes">
                 <li><a href="../">Início</a></li>
                 <li><a href="../projects/">Projetos</a></li>
-                <li><a href="../events/">Eventos</a></li>
-                <li><a href="../statute/" class="active">Estatuto</a></li>
+                <li><a href="../events/" class="active" aria-current="page">Eventos</a></li>
+                <li><a href="../calendar/">Calendário</a></li>
+                <li><a href="../statute/">Estatuto</a></li>
             </ul>
         </div>
     </nav>
@@ -59,83 +115,108 @@
                 IEEE Computer Society UFBA.</p>
         </header>
 
-        <article class="max-w-6xl mx-auto px-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <div class="event-hover-card">
-                    <div
-                        class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
-                        <div class="w-full h-52 overflow-hidden bg-gray-100">
-                            <img src="../img/apresentaçãodacspracalouros.jpeg" alt="Apresentação da CS aos Calouros"
-                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-5 flex-1 flex items-center justify-center text-center">
-                            <h2 class="text-base font-bold text-gray-900 leading-snug">Apresentação da CS aos Calouros</h2>
-                        </div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <article id="evento-4" class="event-item bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/eventos/evento-4.webp" alt="Foto da parceria com o IEEE WIE" class="w-full h-full object-cover object-center" width="1600" height="1200" loading="lazy" decoding="async">
                     </div>
-                    <div class="event-hover-tooltip">
-                        <p>Realização de quatro apresentações do Capítulo Estudantil IEEE Computer Society (CS) para turmas de calouros da UFBA, apresentando o IEEE, o Ramo Estudantil IEEE UFBA, o capítulo CS, seus projetos e oportunidades de participação.</p>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <p class="event-date"><time datetime="2026-06-30">30/06/2026</time></p>
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">Introduction to Cybersecurity Workshop</h2>
+                        <dl class="calendar-details event-details">
+                            <dt>Horário</dt><dd>13:00 às 16:00</dd>
+                            <dt>Local</dt><dd>R. Direta de Tancredo Neves, 402 E, Salvador, Bahia, Brazil 41205-000 (Centro de Integração Familiar - CEIFAR)</dd>
+                        </dl>
+                        <p class="text-sm text-gray-600 leading-relaxed">WIE UFBA e o IEEE CS UFBA levaram um workshop de introdução à cibersegurança aos participantes da ONG Ceifar.</p>
                     </div>
-                </div>
-
-                <div class="event-hover-card">
-                    <div
-                        class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
-                        <div class="w-full h-52 overflow-hidden bg-gray-100">
-                            <img src="../img/gprog2026.1.jpeg" alt="GPROG (Grupo de Estudo em Programação)"
-                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-5 flex-1 flex items-center justify-center text-center">
-                            <h2 class="text-base font-bold text-gray-900 leading-snug">GPROG (Grupo de Estudo em
-                                Programação)</h2>
-                        </div>
+                </article>
+                <article id="evento-3" class="event-item bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/eventos/evento-3.webp" alt="CS Visita: Foto da visita técnica ao Senai CIMATEC" class="w-full h-full object-cover object-center" width="1600" height="1200" loading="lazy" decoding="async">
                     </div>
-                    <div class="event-hover-tooltip">
-                        <p>Encontros do Grupo de Estudos em Programação(G-PROG) no semestre 2026.1, com foco em Estrutura de Dados, promovendo debates, resolução de exercícios e discussão de conceitos para fortalecer o aprendizado dos participantes.</p>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <p class="event-date"><time datetime="2026-10-09">09/10/2026</time></p>
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">CS VISITA - Senai CIMATEC</h2>
+                        <dl class="calendar-details event-details">
+                            <dt>Horário</dt><dd>13:00 às 16:00</dd>
+                            <dt>Local</dt><dd>Av. Orlando Gomes, 1845 - Piatã, Salvador - BA, 41650-010 (Senai CIMATEC)</dd>
+                        </dl>
+                        <p class="text-sm text-gray-600 leading-relaxed">Visita técnica ao Senai CIMATEC, acompanhada pelo Prof. Jailton Rodrigues, passando pelos laboratórios de Robótica e Telecomunicações, pelo HPC Center e pelos setores de Saúde e Automotivo.</p>
                     </div>
-                </div>
-
-                <div class="event-hover-card">
-                    <div
-                        class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
-                        <div class="w-full h-52 overflow-hidden bg-gray-100">
-                            <img src="../img/workshopcybersegurança.jpeg" alt="Workshop de CyberSegurança"
-                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-5 flex-1 flex items-center justify-center text-center">
-                            <h2 class="text-base font-bold text-gray-900 leading-snug">Workshop de CyberSegurança</h2>
-                        </div>
+                </article>
+                <article id="evento-2" class="event-item bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/eventos/evento-2.webp" alt="Foto da celebração dos 80 anos do Computer Society" class="w-full h-full object-cover object-center" width="1600" height="900" loading="lazy" decoding="async">
                     </div>
-                    <div class="event-hover-tooltip">
-                        <p>Parceria entre o WIE UFBA e a Computer Society (CS) na realização de uma oficina de Cibersegurança para a ONG Ceifar. Durante a atividade, foram abordados temas como segurança digital, boas práticas na internet, principais golpes virtuais e formas de prevenção.</p>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <p class="event-date"><time datetime="2026-10-22">22/10/2026</time></p>
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">Celebração 80 anos Computer Society</h2>
+                        <dl class="calendar-details event-details">
+                            <dt>Horário</dt><dd>09:30 às 11:30</dd>
+                            <dt>Local</dt><dd>R. Prof. Aristídes Novis, 2 - Federação, Salvador - BA, 40210-630</dd>
+                        </dl>
+                        <p class="text-sm text-gray-600 leading-relaxed">Encontro comemorativo pelos 80 anos da IEEE Computer Society, reunindo membros e estudantes para celebrar sua história, integrar a equipe e planejar as próximas ações do capítulo.</p>
                     </div>
-                </div>
-
-                <div class="event-hover-card">
-                    <div
-                        class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
-                        <div class="w-full h-52 overflow-hidden bg-gray-100">
-                            <img src="../img/desafiofrontend.jpeg" alt="Desafio Front-end"
-                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-5 flex-1 flex items-center justify-center text-center">
-                            <h2 class="text-base font-bold text-gray-900 leading-snug">Desafio Front-end</h2>
-                        </div>
+                </article>
+                <article id="evento-1" class="event-item cstour-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/eventos/evento-1.webp" alt="Foto da palestra 'Observabilidade e Depuração em Sistemas Baseados em LLM'" class="w-full h-full object-cover object-center" width="800" height="600" loading="lazy" decoding="async">
                     </div>
-                    <div class="event-hover-tooltip">
-                        <p>Capacitação em desenvolvimento web com foco nos conceitos essenciais de HTML, CSS e JavaScript para criação de páginas interativas.</p>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <p class="event-date"><time datetime="2026-11-27">27/11/2026</time></p>
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">CSTour Salvador 2026: Observabilidade e Depuração em Sistemas Baseados em LLM</h2>
+                        <dl class="calendar-details event-details">
+                            <dt>Horário</dt><dd>09:30 às 11:30</dd>
+                            <dt>Local</dt><dd>Av. Milton Santos - Ondina, Salvador - BA, 40170-110 (Universidade Federal da Bahia - UFBA, PAF 5, Auditório 1)</dd>
+                        </dl>
+                        <p class="text-sm text-gray-600 leading-relaxed">Palestra com a engenheira de Machine Learning Luiza Simões, em parceria com o Capítulo Profissional IEEE CS Nordeste Brasil, sobre observabilidade e depuração em sistemas baseados em LLM.</p>
                     </div>
-                </div>
-
+                </article>
             </div>
-        </article>
+
+            <section class="mt-16" aria-labelledby="outros-eventos">
+                <h2 id="outros-eventos" class="text-2xl font-bold text-[#FDA218] mb-6">Outros eventos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/apresentacao-calouros.webp" alt="Apresentação da CS aos Calouros" class="w-full h-full object-cover object-center" width="1000" height="750" loading="lazy" decoding="async">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">Apresentação da CS aos Calouros</h2>
+                        <p class="text-sm text-gray-600 leading-relaxed">Realização de quatro apresentações do Capítulo Estudantil IEEE Computer Society (CS) para turmas de calouros da UFBA, apresentando o IEEE, o Ramo Estudantil IEEE UFBA, o capítulo CS, seus projetos e oportunidades de participação.</p>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/gprog-2026-1.webp" alt="GPROG (Grupo de Estudo em Programação)" class="w-full h-full object-cover object-center" width="1000" height="750" loading="lazy" decoding="async">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">GPROG (Grupo de Estudo em Programação)</h2>
+                        <p class="text-sm text-gray-600 leading-relaxed">Encontros do Grupo de Estudos em Programação(G-PROG) no semestre 2026.1, com foco em Estrutura de Dados, promovendo debates, resolução de exercícios e discussão de conceitos para fortalecer o aprendizado dos participantes.</p>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-full h-48 overflow-hidden bg-gray-100">
+                        <img src="../img/desafio-frontend.webp" alt="Desafio Front-end" class="w-full h-full object-cover object-center" width="1000" height="750" loading="lazy" decoding="async">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col gap-2">
+                        <h2 class="text-base font-bold text-gray-900 leading-snug">Desafio Front-end</h2>
+                        <p class="text-sm text-gray-600 leading-relaxed">Capacitação em desenvolvimento web com foco nos conceitos essenciais de HTML, CSS e JavaScript para criação de páginas interativas.</p>
+                    </div>
+                </article>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer>
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="../img/IEEE-CS_LogoTM-black.png" alt="Logo IEEE CS UFBA" style="height: 45px;">
+                <img class="logo-light" src="../img/IEEE-CS_LogoTM-black.webp" alt="Logo IEEE CS UFBA" width="3120" height="955" loading="lazy" decoding="async">
+                <img class="logo-dark" src="../img/logo-cs-ufba-branca.svg" alt="Logo IEEE CS UFBA" width="520" height="224" loading="lazy" decoding="async">
                 <p>Capítulo Estudantil IEEE Computer Society da Universidade Federal da Bahia (UFBA).</p>
+                <p class="footer-contact">Contato: <a href="mailto:ieeecsufba@gmail.com">ieeecsufba@gmail.com</a></p>
             </div>
 
             <div class="footer-nav">
@@ -143,7 +224,8 @@
                 <ul>
                     <li><a href="../">Início</a></li>
                     <li><a href="../projects/">Projetos</a></li>
-                    <li><a href="./">Eventos e Ações</a></li>
+                    <li><a href="../events/">Eventos e Ações</a></li>
+                    <li><a href="../calendar/">Calendário</a></li>
                     <li><a href="../statute/">Estatuto</a></li>
                 </ul>
             </div>
@@ -152,22 +234,22 @@
                 <h4>Redes Sociais &amp; Links</h4>
                 <ul>
                     <li><a href="https://www.instagram.com/ieeecsufba/" target="_blank" rel="noopener">Instagram
-                            (@ieeecsufba)</a></li>
+                            (@ieeecsufba)<span class="ext-icon" aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></li>
                     <li><a href="https://www.linkedin.com/company/ieeecsufba/" target="_blank"
-                            rel="noopener">LinkedIn</a></li>
+                            rel="noopener">LinkedIn<span class="ext-icon" aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></li>
                     <li><a href="https://www.computer.org" target="_blank" rel="noopener">IEEE Computer Society
-                            Global</a></li>
-                    <li><a href="https://www.ufba.br" target="_blank" rel="noopener">UFBA</a></li>
+                            Global<span class="ext-icon" aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+                    <li><a href="https://www.ieee.org/membership" target="_blank" rel="noopener">Associe-se ao IEEE<span class="ext-icon" aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+                    <li><a href="https://www.ufba.br" target="_blank" rel="noopener">UFBA<span class="ext-icon" aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
             <p>&copy; 2026 IEEE Computer Society UFBA - Todos os direitos reservados.</p>
+            <p class="footer-updated">Última atualização: <time class="last-update" datetime="2026-12-06">06/12/2026</time></p>
         </div>
     </footer>
-
-    <script src="../js/main.js"></script>
 </body>
 
 </html>
