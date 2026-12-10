@@ -1,62 +1,110 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark" data-page="home">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IEEE Computer Society UFBA</title>
-    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>IEEE Computer Society UFBA | Capítulo Estudantil</title>
+    <meta name="description" content="Capítulo Estudantil IEEE Computer Society UFBA, do Ramo Estudantil IEEE UFBA: projetos, eventos, calendário de atividades e como fazer parte.">
+    <meta name="theme-color" content="#121316">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://ieeecsufba.github.io/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="IEEE Computer Society UFBA">
+    <meta property="og:title" content="IEEE Computer Society UFBA | Capítulo Estudantil">
+    <meta property="og:description" content="Capítulo Estudantil IEEE Computer Society UFBA, do Ramo Estudantil IEEE UFBA: projetos, eventos, calendário de atividades e como fazer parte.">
+    <meta property="og:url" content="https://ieeecsufba.github.io/">
+    <meta property="og:image" content="https://ieeecsufba.github.io/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Membros do Capítulo Estudantil IEEE Computer Society UFBA segurando a bandeira da Computer Society">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IEEE Computer Society UFBA | Capítulo Estudantil">
+    <meta name="twitter:description" content="Capítulo Estudantil IEEE Computer Society UFBA, do Ramo Estudantil IEEE UFBA: projetos, eventos, calendário de atividades e como fazer parte.">
+    <meta name="twitter:image" content="https://ieeecsufba.github.io/img/og-image.jpg">
+
+    <!-- Ícones e manifesto -->
+    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+    <link rel="shortcut icon" href="favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+
+    <!-- Fonte (somente os pesos usados) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap">
+
+    <!-- Estilos: style.css primeiro; tailwind.css é gerado com "npm run build:css" -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script>
+        /* Define o tema antes da primeira pintura (evita "piscar"). Padrão: escuro. */
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try { if (localStorage.getItem('ieeecs-theme') === 'light') d.setAttribute('data-theme', 'light'); } catch (e) { }
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body class="antialiased min-h-screen">
 
     <!-- NAVIGATION HEADER -->
-    <nav id="nav" class="relative bg-white shadow-sm z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <nav id="nav" aria-label="Navegação principal" class="bg-white shadow-sm z-50">
+        <div class="w-full px-6 md:px-10 lg:px-12 py-4 flex items-center justify-between">
             <!-- Logo -->
-            <a href="./" class="flex items-center">
-                <img src="img/IEEE-CS_LogoTM-black.png" alt="Logo IEEE Computer Society UFBA" id="logo-ieeecs"
-                    class="h-10 object-contain">
+            <a href="./" class="flex items-center" aria-label="IEEE Computer Society UFBA - página inicial">
+                <img src="img/IEEE-CS_LogoTM-black.webp" alt="Logo IEEE Computer Society UFBA" id="logo-ieeecs"
+                    class="site-logo logo-light h-10 object-contain" width="3120" height="955">
+                <img src="img/logo-cs-ufba-branca.svg" alt="Logo IEEE Computer Society UFBA"
+                    class="site-logo logo-dark h-10 object-contain" width="520" height="224">
             </a>
+            <!-- Links, tema e menu -->
+            <div class="flex items-center gap-3 md:gap-8">
+                <!-- Links no desktop -->
+                <div class="hidden md:flex md:items-center">
+                    <ul class="routes">
+                        <li><a href="./" class="active" aria-current="page">Início</a></li>
+                        <li><a href="projects/">Projetos</a></li>
+                        <li><a href="events/">Eventos</a></li>
+                        <li><a href="calendar/">Calendário</a></li>
+                        <li><a href="statute/">Estatuto</a></li>
+                    </ul>
+                </div>
 
-            <!-- Botão Hambúrguer -->
-            <button id="menu-toggle" type="button"
-                class="md:hidden p-2 text-gray-700 hover:text-black focus:outline-none" aria-label="Abrir Menu">
-                <svg id="menu-icon-open" class="w-7 h-7 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-                <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                    </path>
-                </svg>
-            </button>
+                <!-- Alternar tema (escuro / claro) -->
+                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Mudar para o tema claro">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+                </button>
 
-            <!-- Links no Desktop (Sempre visíveis no computador) -->
-            <div class="hidden md:flex md:items-center">
-                <ul class="routes flex gap-x-8 text-center">
-                    <li><a href="../" class="font-medium hover:text-[#FDA218] transition">Início</a></li>
-                    <li><a href="../projects/" class="font-medium hover:text-[#FDA218] transition">Projetos</a></li>
-                    <li><a href="../events/" class="font-medium hover:text-[#FDA218] transition">Eventos</a></li>
-                    <li><a href="./" class="active font-medium hover:text-[#FDA218] transition">Estatuto</a></li>
-                </ul>
+                <!-- Botão hambúrguer (somente mobile) -->
+                <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"
+                    class="md:hidden p-2 text-gray-700 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDA218] rounded">
+                    <svg id="menu-icon-open" class="w-7 h-7 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
         </div>
 
-        <!-- Menu Mobile Dropdown (Aparece abaixo da nav ao clicar) -->
-        <div id="menu"
-            class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-lg py-4 px-6 z-50">
-            <ul class="routes flex flex-col gap-y-4 text-left">
-                <li><a href="../" class="block font-medium text-gray-800 hover:text-[#FDA218] transition py-1">Início</a>
-                </li>
-                <li><a href="projects/"
-                        class="block font-medium text-gray-800 hover:text-[#FDA218] transition py-1">Projetos</a></li>
-                <li><a href="events/"
-                        class="block font-medium text-gray-800 hover:text-[#FDA218] transition py-1">Eventos</a></li>
-                <li><a href="statute/"
-                        class="block font-medium text-gray-800 hover:text-[#FDA218] transition py-1">Estatuto</a></li>
+        <!-- Menu mobile (abre abaixo da barra) -->
+        <div id="menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-lg py-3 px-6 z-50">
+            <ul class="routes mobile-routes">
+                <li><a href="./" class="active" aria-current="page">Início</a></li>
+                <li><a href="projects/">Projetos</a></li>
+                <li><a href="events/">Eventos</a></li>
+                <li><a href="calendar/">Calendário</a></li>
+                <li><a href="statute/">Estatuto</a></li>
             </ul>
         </div>
     </nav>
@@ -67,41 +115,27 @@
         <header class="banner w-full lg:grid lg:grid-cols-2 lg:px-12 items-center gap-12">
             <section class="flex flex-col items-center lg:items-start justify-between">
                 <h1 class="mb-4 text-center lg:text-left" translate="no">IEEE Computer Society UFBA</h1>
-                <p class="slogan text-base lg:text-lg mb-[2rem] lg:mb-[3rem] text-center lg:text-left" translate="no">
+                <p class="slogan text-base lg:text-lg mb-[2rem] lg:mb-[3rem] text-center lg:text-left" translate="no" lang="en">
                     Empowering Computer Science and Engineering Professionals to Fuel Continued Advancement
                 </p>
-                <ul class="grid grid-cols-2 md:grid-cols-4 gap-[1rem] md:gap-[2rem] w-full">
-                    <li class="flex flex-col items-center lg:items-start">
-                        <h3 class="text-4xl lg:text-5xl font-bold italic text-[#FDA218] stats-count" num="18">+18</h3>
-                        <span class="text-sm text-gray-600">membros ativos</span>
-                    </li>
-                    <li class="flex flex-col items-center lg:items-start">
-                        <h3 class="text-4xl lg:text-5xl font-bold italic text-[#FDA218] stats-count" num="41">+41</h3>
-                        <span class="text-sm text-gray-600">novos voluntários</span>
-                    </li>
-                    <li class="flex flex-col items-center lg:items-start">
-                        <h3 class="text-4xl lg:text-5xl font-bold italic text-[#FDA218] stats-count" num="3">+3</h3>
-                        <span class="text-sm text-gray-600">prêmios conquistados</span>
-                    </li>
-                    <li class="flex flex-col items-center lg:items-start">
-                        <h3 class="text-4xl lg:text-5xl font-bold italic text-[#FDA218] stats-count" num="5">+5</h3>
-                        <span class="text-sm text-gray-600">projetos concluídos</span>
-                    </li>
-                </ul>
             </section>
 
-            <div class="w-full hidden lg:block h-[400px] overflow-hidden landscape rounded-xl">
-                <img src="img/equipe-cs.jpeg" class="w-full h-full object-cover object-center"
-                    alt="Equipe IEEE CS UFBA" />
+            <div class="w-full h-56 sm:h-72 lg:h-[400px] mt-8 lg:mt-0 overflow-hidden landscape rounded-xl">
+                <img src="img/equipe-cs.webp" class="w-full h-full object-cover object-center"
+                    alt="Equipe IEEE CS UFBA" width="1600" height="1212" fetchpriority="high" />
             </div>
+
+            <a class="scroll-cue" href="#quem-somos" aria-label="Rolar para a seção Quem somos">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </a>
         </header>
 
         <!-- QUEM SOMOS -->
-        <section class="flex flex-col items-center py-16 px-6 bg-white">
-            <h2 class="text-3xl font-bold text-center mb-[1.5rem]">Quem somos?</h2>
-            <div class="flex items-center justify-center flex-wrap-reverse md:flex-wrap w-[90%] lg:w-[70%] gap-8">
-                <div class="flex flex-col items-center">
-                    <p class="mb-6 text-justify md:text-gray-700 leading-relaxed text-justify">
+        <section id="quem-somos" class="flex flex-col items-center py-16 px-6 bg-white">
+            <h2 class="text-3xl font-bold text-center mb-6">Quem somos?</h2>
+            <div class="flex items-center justify-center w-full max-w-5xl gap-8">
+                <div class="flex flex-col items-center w-full">
+                    <p class="mb-6 text-justify text-gray-700 leading-relaxed">
 
                         O <span class="font-bold text-gray-900">IEEE Computer Society Student Chapter UFBA (CS
                             UFBA)</span> é a sociedade técnica de computação do <span
@@ -159,24 +193,59 @@
                             </div>
                         </div>
                     </div>
-                    </p>
-
-                    <div class="mx-auto flex items-center justify-center flex-col w-full mt-8">
-                        <a class="btn-secondary-black text-sm px-6 py-3" href="projects/">Conheça nossos projetos</a>
-                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- MISSÃO E VISÃO -->
+        <section id="missao-visao" class="flex flex-col items-center py-16 px-6 bg-[#fafafa]" aria-labelledby="missao-visao-titulo">
+            <h2 id="missao-visao-titulo" class="text-3xl font-bold text-center mb-8">Missão e visão</h2>
+            <div class="w-full max-w-5xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="p-3 bg-amber-50 rounded-lg text-[#FDA218]">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+                                    </span>
+                                    <h3 class="text-2xl font-bold text-gray-900">Nossa missão</h3>
+                                </div>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    <span data-placeholder="missao">[Missão]</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="p-3 bg-amber-50 rounded-lg text-[#FDA218]">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                    </span>
+                                    <h3 class="text-2xl font-bold text-gray-900">Nossa visão</h3>
+                                </div>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    <span data-placeholder="visao">[Visão]</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mx-auto flex items-center justify-center flex-col w-full mt-8">
+                        <a class="btn-secondary-black text-sm px-6 py-3" href="projects/">Conheça nossos projetos</a>
+                    </div>
+            </div>
+        </section>
+
         <!-- NOSSA HISTÓRIA -->
-        <section class="flex flex-col items-center py-16 px-6 bg-[#fafafa]">
-            <h2 class="text-3xl font-bold text-center mb-12">Nossa história</h2>
-            <div class="w-full lg:w-[80%] grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                <div class="landscape h-72 w-full rounded-xl overflow-hidden shadow-lg">
-                    <img src="img/sbrm-2024.JPG" alt="Imagem da História da CS" class="w-full h-full object-cover" />
+        <section id="historia" class="flex flex-col items-center py-16 px-6 bg-[#fafafa]">
+            <h2 class="reveal reveal-up text-3xl font-bold text-center mb-12">Nossa história</h2>
+            <div class="w-full lg:w-[80%] grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+                <div class="reveal reveal-left landscape relative h-72 lg:h-auto lg:min-h-[26rem] w-full rounded-xl overflow-hidden shadow-lg">
+                    <img src="img/sbrm-2024.webp" alt="Imagem da História da CS" class="absolute inset-0 w-full h-full object-cover" width="1050" height="1400" loading="lazy" decoding="async" />
                 </div>
 
-                <div class="flex flex-col gap-4 text-gray-700 leading-relaxed text-base">
+                <div class="reveal reveal-right reveal-delay flex flex-col gap-4 text-gray-700 leading-relaxed text-base">
                     <p class="text-justify">
                         A CS UFBA é o capítulo mais antigo do Ramo Estudantil IEEE UFBA e, assim como o próprio ramo,
                         passou por momentos de renovação. Durante os anos correntes de sua existência, desenvolveu
@@ -185,19 +254,179 @@
                         programação, palestras e workshops, além de representações em eventos do IEEE a nível regional,
                         nacional e internacional.
                     </p>
+
+                    <!-- IDENTIFICAÇÃO INSTITUCIONAL -->
+                    <div class="mt-2 p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">Identificação institucional</h3>
+                        <dl class="institutional-id">
+                            <dt>Capítulo</dt>
+                            <dd><strong>IEEE Computer Society Student Chapter UFBA (CS UFBA)</strong> <span data-placeholder="identificacao-capitulo">[2005, nº de registro no IEEE vTools]</span></dd>
+                            <dt>Ramo Estudantil</dt>
+                            <dd><strong>Ramo Estudantil IEEE UFBA</strong> <span data-placeholder="identificacao-ramo"></span></dd>
+                            <dt>Seção</dt>
+                            <dd><strong>Seção Nordeste Brasil</strong> <a href="https://r9.ieee.org/northeast-br/" target="_blank" rel="noopener noreferrer" aria-label="Site da Seção Nordeste Brasil (abre em nova aba)">https://r9.ieee.org/northeast-br/</a></dd>
+                        </dl>
+                    </div>
                 </div>
+            </div>
+
+            <div class="reveal reveal-up mt-10 flex items-center justify-center">
+                <a class="btn-secondary-black text-sm px-6 py-3" href="calendar/">Veja a nossa linha do tempo</a>
             </div>
         </section>
 
+        <!-- CALENDÁRIO: CARROSSEL DE EVENTOS -->
+        <section id="calendario" class="flex flex-col items-center py-16 px-6 bg-white" aria-labelledby="calendario-titulo">
+            <h2 id="calendario-titulo" class="text-3xl font-bold text-center mb-3">Eventos em destaque</h2>
+            <p class="text-gray-500 text-center max-w-xl mb-10">
+                Eventos em destaque do capítulo.
+            </p>
+
+            <div class="w-full lg:w-[90%] max-w-6xl" data-carousel role="region" aria-roledescription="carrossel"
+                aria-label="Eventos importantes do capítulo">
+                <div class="flex justify-end gap-2 mb-4">
+                    <button type="button" class="carousel-btn" data-carousel-prev aria-label="Eventos anteriores">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button type="button" class="carousel-btn" data-carousel-next aria-label="Próximos eventos">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                <ul class="carousel-track" data-carousel-track tabindex="0" aria-label="Lista de eventos (use as setas do teclado para navegar)">
+                    <li class="carousel-slide">
+                        <article class="slide-card" aria-label="Evento 1 de 4">
+                            <div class="slide-media">
+                                <img src="img/eventos/evento-1.webp" alt="Foto da palestra 'Observabilidade e Depuração em Sistemas Baseados em LLM'" width="800" height="600" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-content">
+                                <h3 class="slide-title">CSTour Salvador 2026: Observabilidade e Depuração em Sistemas Baseados em LLM</h3>
+                                <p class="slide-meta">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    Av. Milton Santos - Ondina, Salvador - BA, 40170-110 (Universidade Federal da Bahia - UFBA, PAF 5, Auditório 1)
+                                </p>
+                                <a class="slide-link" href="events/#evento-1">Saiba mais<span class="sr-only"> sobre este evento</span> &rarr;</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="carousel-slide">
+                        <article class="slide-card" aria-label="Evento 2 de 4">
+                            <div class="slide-media">
+                                <img src="img/eventos/evento-2.webp" alt="Foto da celebração dos 80 anos do Computer Society" width="1600" height="900" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-content">
+                                <h3 class="slide-title">Celebração 80 anos Computer Society</h3>
+                                <p class="slide-meta">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    R. Prof. Aristídes Novis, 2 - Federação, Salvador - BA, 40210-630
+                                </p>
+                                <a class="slide-link" href="events/#evento-2">Saiba mais<span class="sr-only"> sobre este evento</span> &rarr;</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="carousel-slide">
+                        <article class="slide-card" aria-label="Evento 3 de 4">
+                            <div class="slide-media">
+                                <img src="img/eventos/evento-3.webp" alt="CS Visita: Foto da visita técnica ao Senai CIMATEC" width="1600" height="1200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-content">
+                                <h3 class="slide-title">CS VISITA - Senai CIMATEC</h3>
+                                <p class="slide-meta">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    Av. Orlando Gomes, 1845 - Piatã, Salvador - BA, 41650-010 (Senai CIMATEC)
+                                </p>
+                                <a class="slide-link" href="events/#evento-3">Saiba mais<span class="sr-only"> sobre este evento</span> &rarr;</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="carousel-slide">
+                        <article class="slide-card" aria-label="Evento 4 de 4">
+                            <div class="slide-media">
+                                <img src="img/eventos/evento-4.webp" alt="Foto da parceria com o IEEE WIE" width="1600" height="1200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-content">
+                                <h3 class="slide-title">Introduction to Cybersecurity Workshop</h3>
+                                <p class="slide-meta">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    R. Direta de Tancredo Neves, 402 E, Salvador, Bahia, Brazil 41205-000 (Centro de Integração Familiar - CEIFAR)
+                                </p>
+                                <a class="slide-link" href="events/#evento-4">Saiba mais<span class="sr-only"> sobre este evento</span> &rarr;</a>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-8">
+                <a class="btn-secondary-black text-sm px-6 py-3" href="events/">Ver todos os eventos</a>
+            </div>
+        </section>
+
+        <!-- BENEFÍCIOS DE SER MEMBRO -->
+        <section id="membresia" class="flex flex-col items-center py-16 px-6 bg-[#fafafa]" aria-labelledby="membresia-titulo">
+            <h2 id="membresia-titulo" class="text-3xl font-bold text-center mb-3">Venha fazer parte do IEEE!</h2>
+            <p class="text-gray-500 text-center max-w-xl mb-10">
+                Sua membresia ao IEEE se adapta às suas necessidades, oferecendo benefícios para todas as etapas da sua carreira.
+            </p>
+
+            <div class="benefit-grid w-full lg:w-[90%] max-w-6xl">
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-3 bg-amber-50 rounded-lg text-[#FDA218]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                        </span>
+                        <h3 class="text-xl font-bold text-gray-900">IEEE</h3>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700 leading-relaxed">
+                            <li>Conteúdos e eBooks gratuitos</li>
+                            <li>Network de profissionais</li>
+                            <li>IEEE Job Site</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="p-3 bg-amber-50 rounded-lg text-[#FDA218]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </span>
+                        <h3 class="text-xl font-bold text-gray-900">Computer Society</h3>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700 leading-relaxed">
+                            <li>Networking profissional</li>
+                            <li>Desenvolvimento acadêmico</li>
+                            <li>Crescimento profissional</li>
+                    </ul>
+                    <p class="mt-4 text-sm text-gray-600"><a href="mailto:ieeecsufba@gmail.com">ieeecsufba@gmail.com</a></p>
+                </div>
+            </div>
+
+            <div class="mt-10 flex flex-col items-center gap-2">
+                <a class="btn-primary text-sm px-6 py-3 rounded-md font-semibold" href="https://www.ieee.org/membership" target="_blank"
+                    rel="noopener noreferrer" aria-label="Associe-se ao IEEE (abre em nova aba)">Associe-se ao IEEE</a>
+                <span class="text-xs text-gray-500">Saiba mais sobre a membresia no site oficial do IEEE</span>
+            </div>
+        </section>
 
         <!-- CONHEÇA A NOSSA DIRETORIA -->
         <section class="flex flex-col items-center py-16 px-6 bg-white">
             <h2 class="text-3xl font-bold text-center mb-12">Conheça a nossa diretoria!</h2>
             <div class="flex flex-wrap justify-center w-full lg:w-[90%] gap-8">
+                <!-- Advisor -->
+                <div class="director-card">
+                    <div class="director-img-wrapper">
+                        <img src="img/diretoria/advisor-placeholder.svg" alt="[Foto do Advisor]" data-placeholder="advisor-foto" width="120" height="120" loading="lazy" decoding="async">
+                    </div>
+                    <div class="director-name"><span data-placeholder="advisor-nome">[Nome do Advisor]</span></div>
+                    <div class="director-role">Advisor</div>
+                </div>
+
                 <!-- Ariel -->
                 <div class="director-card">
                     <div class="director-img-wrapper">
-                        <img src="img/diretoria/ariel.jpg" alt="Ariel Santos">
+                        <img src="img/diretoria/ariel.webp" alt="Ariel Santos" width="480" height="480" loading="lazy" decoding="async">
                     </div>
                     <div class="director-name">Ariel<br>Santos</div>
                     <div class="director-role">Chair</div>
@@ -206,7 +435,7 @@
                 <!-- Sofia -->
                 <div class="director-card">
                     <div class="director-img-wrapper">
-                        <img src="img/diretoria/sophia.png" alt="Sofia Sacramento">
+                        <img src="img/diretoria/sophia.webp" alt="Sofia Sacramento" width="480" height="439" loading="lazy" decoding="async">
                     </div>
                     <div class="director-name">Sofia<br>Sacramento</div>
                     <div class="director-role">Vice-chair</div>
@@ -215,7 +444,7 @@
                 <!-- Anderson -->
                 <div class="director-card">
                     <div class="director-img-wrapper">
-                        <img src="img/diretoria/anderson.jpg" alt="Anderson Carvalho">
+                        <img src="img/diretoria/anderson.webp" alt="Anderson Carvalho" width="480" height="480" loading="lazy" decoding="async">
                     </div>
                     <div class="director-name">Anderson<br>Carvalho</div>
                     <div class="director-role">Secretário</div>
@@ -224,7 +453,7 @@
                 <!-- Akhenaton -->
                 <div class="director-card">
                     <div class="director-img-wrapper">
-                        <img src="img/diretoria/akhenaton.jpeg" alt="Akhenaton Gomes">
+                        <img src="img/diretoria/akhenaton.webp" alt="Akhenaton Gomes" width="480" height="480" loading="lazy" decoding="async">
                     </div>
                     <div class="director-name">Akhenaton<br>Gomes</div>
                     <div class="director-role">Tesoureiro</div>
@@ -233,7 +462,7 @@
                 <!-- Eduardo -->
                 <div class="director-card">
                     <div class="director-img-wrapper">
-                        <img src="img/diretoria/eduardo.jpg" alt="Eduardo Coutinho">
+                        <img src="img/diretoria/eduardo.webp" alt="Eduardo Coutinho" width="480" height="480" loading="lazy" decoding="async">
                     </div>
                     <div class="director-name">Eduardo<br>Coutinho</div>
                     <div class="director-role">Webmaster</div>
@@ -246,8 +475,10 @@
     <footer>
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="img/IEEE-CS_LogoTM-black.png" alt="Logo IEEE CS UFBA" style="height: 45px;">
+                <img class="logo-light" src="img/IEEE-CS_LogoTM-black.webp" alt="Logo IEEE CS UFBA" width="3120" height="955" loading="lazy" decoding="async">
+                <img class="logo-dark" src="img/logo-cs-ufba-branca.svg" alt="Logo IEEE CS UFBA" width="520" height="224" loading="lazy" decoding="async">
                 <p>Capítulo Estudantil IEEE Computer Society da Universidade Federal da Bahia (UFBA).</p>
+                <p class="footer-contact">Contato: <a href="mailto:ieeecsufba@gmail.com">ieeecsufba@gmail.com</a></p>
             </div>
 
             <div class="footer-nav">
@@ -256,30 +487,31 @@
                     <li><a href="./">Início</a></li>
                     <li><a href="projects/">Projetos</a></li>
                     <li><a href="events/">Eventos e Ações</a></li>
+                    <li><a href="calendar/">Calendário</a></li>
                     <li><a href="statute/">Estatuto</a></li>
                 </ul>
             </div>
 
             <div class="footer-nav">
-                <h4>Redes Sociais & Links</h4>
+                <h4>Redes Sociais &amp; Links</h4>
                 <ul>
-                    <li><a href="https://www.instagram.com/ieeecsufba/" target="_blank" rel="noopener">Instagram
-                            (@ieeecsufba)</a></li>
+                    <li><a href="https://www.instagram.com/ieeecsufba/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @ieeecsufba (abre em nova aba)">Instagram
+                            (@ieeecsufba)<span class="ext-icon" aria-hidden="true">&#8599;</span></a></li>
                     <li><a href="https://www.linkedin.com/company/ieeecsufba/" target="_blank"
-                            rel="noopener">LinkedIn</a></li>
-                    <li><a href="https://www.computer.org" target="_blank" rel="noopener">IEEE Computer Society
-                            Global</a></li>
-                    <li><a href="https://www.ufba.br" target="_blank" rel="noopener">UFBA</a></li>
+                            rel="noopener noreferrer" aria-label="LinkedIn da IEEE CS UFBA (abre em nova aba)">LinkedIn<span class="ext-icon" aria-hidden="true">&#8599;</span></a></li>
+                    <li><a href="https://www.computer.org" target="_blank" rel="noopener noreferrer" aria-label="IEEE Computer Society Global (abre em nova aba)">IEEE Computer Society
+                            Global<span class="ext-icon" aria-hidden="true">&#8599;</span></a></li>
+                    <li><a href="https://www.ieee.org/membership" target="_blank" rel="noopener noreferrer" aria-label="Associe-se ao IEEE (abre em nova aba)">Associe-se ao IEEE<span class="ext-icon" aria-hidden="true">&#8599;</span></a></li>
+                    <li><a href="https://www.ufba.br" target="_blank" rel="noopener noreferrer" aria-label="Site da UFBA (abre em nova aba)">UFBA<span class="ext-icon" aria-hidden="true">&#8599;</span></a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
             <p>&copy; 2026 IEEE Computer Society UFBA - Todos os direitos reservados.</p>
+            <p class="footer-updated">Última atualização: <time class="last-update" datetime="2026-12-06">06/12/2026</time></p>
         </div>
     </footer>
-
-    <script src="js/main.js"></script>
 </body>
 
 </html>
