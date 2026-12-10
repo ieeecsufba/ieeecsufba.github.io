@@ -119,7 +119,7 @@ npm run placeholders -- --set evento-1-foto "C:\fotos\palestra.jpg" --alt "Pales
 | `membresia-intro` | frase de apresentação | Início, "Venha fazer parte do IEEE!" |
 | `beneficio-ieee-1..3`, `beneficio-cs-1..3` | benefícios do IEEE e da Computer Society | Início |
 | `link-filiacao-cs` | link de filiação da Computer Society | Início |
-| `advisor-nome`, `advisor-foto` | Advisor | Início, Diretoria |
+| `advisor-nome` | nome do Advisor | Início, Diretoria |
 
 Observações:
 - Depois de preenchido, o item **some da lista**: o script não pergunta de novo. Para corrigir um texto já aplicado, edite
