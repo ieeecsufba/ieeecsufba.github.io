@@ -1,0 +1,4 @@
+node_modules/
+content/backups/
+content/conteudo.json
+.vscode/settings.json

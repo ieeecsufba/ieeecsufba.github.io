@@ -1,0 +1,20 @@
+{
+  "name": "ieeecsufba.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site do Capítulo Estudantil IEEE Computer Society UFBA",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.input.css -o css/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/tailwind.input.css -o css/tailwind.css --watch",
+    "stamp": "node scripts/stamp-date.js",
+    "placeholders": "node scripts/placeholders.js",
+    "placeholders:list": "node scripts/placeholders.js --list",
+    "placeholders:check": "node scripts/placeholders.js --check",
+    "img": "node scripts/optimize-image.js",
+    "calendar": "node scripts/calendar.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "tailwindcss": "3.4.17"
+  }
+}
